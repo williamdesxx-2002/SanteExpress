@@ -1,0 +1,385 @@
+<Window x:Class="SanteExpress.Views.AdminDashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Santé Express — Administration"
+        Height="720" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#1E3A5F">
+            <DockPanel>
+                <!-- Header Sidebar -->
+                <StackPanel DockPanel.Dock="Top" Margin="20,24,20,32">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#2563EB" Margin="0,0,12,0">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Rectangle Canvas.Left="9" Canvas.Top="3" Width="6" Height="18" Fill="White" RadiusX="2" RadiusY="2"/>
+                                    <Rectangle Canvas.Left="3" Canvas.Top="9" Width="18" Height="6" Fill="White" RadiusX="2" RadiusY="2"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Santé Express" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock x:Name="TxtRole" Text="Administrateur" FontSize="11" Foreground="#94A3B8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0">
+                    <TextBlock Text="NAVIGATION" FontSize="10" Foreground="#475569"
+                               FontWeight="Bold" Margin="28,0,0,8"/>
+
+                    <Button x:Name="BtnNavDashboard" Content="🏠  Tableau de bord"
+                            Style="{StaticResource SidebarMenuItemActive}"
+                            Click="NavDashboard_Click"/>
+                    <Button x:Name="BtnNavDemandes" Content="📋  Demandes RDV"
+                            Style="{StaticResource SidebarMenuItem}"
+                            Click="NavDemandes_Click"/>
+                    <Button x:Name="BtnNavPlanning" Content="📅  Planning"
+                            Style="{StaticResource SidebarMenuItem}"
+                            Click="NavPlanning_Click"/>
+                    <Button x:Name="BtnNavMedecins" Content="👨‍⚕️  Médecins"
+                            Style="{StaticResource SidebarMenuItem}"
+                            Click="NavMedecins_Click"/>
+
+                    <TextBlock Text="PARAMÈTRES" FontSize="10" Foreground="#475569"
+                               FontWeight="Bold" Margin="28,20,0,8"/>
+                    <Button Content="⚙️  Paramètres"
+                            Style="{StaticResource SidebarMenuItem}"/>
+                </StackPanel>
+
+                <!-- Profil bas -->
+                <Border DockPanel.Dock="Bottom" Margin="12,0,12,16">
+                    <Border Background="#2D5087" CornerRadius="10" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtUserName" Text="Admin Système"
+                                       FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock x:Name="TxtUserEmail" Text="admin@santeexpress.com"
+                                       FontSize="11" Foreground="#94A3B8"/>
+                            <Button Content="Se déconnecter" Foreground="#EF4444"
+                                    Background="Transparent" BorderThickness="0"
+                                    HorizontalAlignment="Left" Cursor="Hand"
+                                    FontSize="12" Margin="0,8,0,0"
+                                    Click="BtnLogout_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- CONTENU PRINCIPAL -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header top -->
+            <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <Grid Margin="24,0">
+                    <TextBlock x:Name="TxtPageTitle" Text="Tableau de bord"
+                               FontSize="20" FontWeight="Bold" Foreground="#1E293B"
+                               VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Border Background="#EFF6FF" CornerRadius="8" Padding="10,6" Margin="0,0,12,0"
+                                Cursor="Hand">
+                            <TextBlock x:Name="TxtNotifBadge" Text="🔔 3 notifications"
+                                       FontSize="13" Foreground="#2563EB"/>
+                        </Border>
+                        <TextBlock x:Name="TxtDateHeader"
+                                   FontSize="13" Foreground="#64748B"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Pages via TabControl invisible -->
+            <TabControl Grid.Row="1" x:Name="MainTabs"
+                        TabStripPlacement="Top" Background="Transparent"
+                        BorderThickness="0">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Style>
+                </TabControl.Resources>
+
+                <!-- PAGE: DASHBOARD -->
+                <TabItem Header="Dashboard">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="24,20">
+
+                            <!-- KPI Cards -->
+                            <Grid Margin="0,0,0,24">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Card 1 -->
+                                <Border Grid.Column="0" Background="White" CornerRadius="12" Padding="20,16">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                    </Border.Effect>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                            <Border Width="38" Height="38" CornerRadius="10" Background="#DBEAFE">
+                                                <TextBlock Text="📅" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtStatRdv" Text="0"
+                                                   FontSize="28" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="RDV aujourd'hui" FontSize="12" Foreground="#64748B"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 2 -->
+                                <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="20,16">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                    </Border.Effect>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                            <Border Width="38" Height="38" CornerRadius="10" Background="#FEF3C7">
+                                                <TextBlock Text="⏳" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtStatAttente" Text="0"
+                                                   FontSize="28" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="En attente" FontSize="12" Foreground="#64748B"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 3 -->
+                                <Border Grid.Column="4" Background="White" CornerRadius="12" Padding="20,16">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                    </Border.Effect>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                            <Border Width="38" Height="38" CornerRadius="10" Background="#FEE2E2">
+                                                <TextBlock Text="❌" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtStatAnnules" Text="0"
+                                                   FontSize="28" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="Annulés" FontSize="12" Foreground="#64748B"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Card 4 -->
+                                <Border Grid.Column="6" Background="White" CornerRadius="12" Padding="20,16">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                    </Border.Effect>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                            <Border Width="38" Height="38" CornerRadius="10" Background="#D1FAE5">
+                                                <TextBlock Text="👨‍⚕️" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtStatMedecins" Text="0"
+                                                   FontSize="28" FontWeight="Bold" Foreground="#1E293B"/>
+                                        <TextBlock Text="Médecins actifs" FontSize="12" Foreground="#64748B"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- RDV du jour -->
+                            <Border Background="White" CornerRadius="12" Padding="20">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="Rendez-vous du jour"
+                                               FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,16"/>
+                                    <DataGrid x:Name="DgRdvJour" Style="{StaticResource ModernDataGrid}" MinHeight="120">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Heure" Width="80"
+                                                Binding="{Binding DateHeure, StringFormat=HH:mm}"/>
+                                            <DataGridTextColumn Header="Patient" Width="160"
+                                                Binding="{Binding Patient.Utilisateur.Prenom}"/>
+                                            <DataGridTextColumn Header="Médecin" Width="160"
+                                                Binding="{Binding Medecin.Utilisateur.Prenom}"/>
+                                            <DataGridTextColumn Header="Spécialité" Width="140"
+                                                Binding="{Binding Medecin.Specialite.Libelle}"/>
+                                            <DataGridTextColumn Header="Statut" Width="100"
+                                                Binding="{Binding StatutRDV}"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- PAGE: DEMANDES RDV -->
+                <TabItem Header="Demandes">
+                    <Grid Margin="24,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Demandes en attente de confirmation"
+                                   FontSize="15" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,0,16"/>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="12">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <DataGrid x:Name="DgDemandes" Style="{StaticResource ModernDataGrid}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Date soumission" Width="140"
+                                        Binding="{Binding DateSoumission, StringFormat=dd/MM/yyyy HH:mm}"/>
+                                    <DataGridTextColumn Header="Patient" Width="140"
+                                        Binding="{Binding Patient.Utilisateur.Prenom}"/>
+                                    <DataGridTextColumn Header="Spécialité" Width="130"
+                                        Binding="{Binding Specialite.Libelle}"/>
+                                    <DataGridTextColumn Header="Motif" Width="180"
+                                        Binding="{Binding Motif}"/>
+                                    <DataGridTextColumn Header="Créneau souhaité" Width="150"
+                                        Binding="{Binding CreneauxSouhaites}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <!-- Panel de confirmation -->
+                        <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="Confirmer la demande sélectionnée"
+                                           FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,0,12"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Médecin" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CbMedecinConfirm"
+                                                  Style="{StaticResource ModernComboBox}"
+                                                  DisplayMemberPath="DisplayName"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Date" Style="{StaticResource FormLabel}"/>
+                                        <DatePicker x:Name="DpConfirm" Height="44" FontSize="14"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Heure (HH:mm)" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtHeureConfirm" Style="{StaticResource ModernTextBox}"
+                                                 Text="09:00"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="6" Content="✓ Confirmer"
+                                            Style="{StaticResource PrimaryButton}"
+                                            VerticalAlignment="Bottom"
+                                            Click="BtnConfirmerRdv_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- PAGE: PLANNING -->
+                <TabItem Header="Planning">
+                    <Grid Margin="24,20">
+                        <Border Background="White" CornerRadius="12" Padding="20">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="Planning de tous les médecins"
+                                           FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,16"/>
+                                <DataGrid x:Name="DgPlanning" Style="{StaticResource ModernDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Date/Heure" Width="140"
+                                            Binding="{Binding DateHeure, StringFormat=dd/MM/yyyy HH:mm}"/>
+                                        <DataGridTextColumn Header="Médecin" Width="150"
+                                            Binding="{Binding Medecin.Utilisateur.Prenom}"/>
+                                        <DataGridTextColumn Header="Spécialité" Width="130"
+                                            Binding="{Binding Medecin.Specialite.Libelle}"/>
+                                        <DataGridTextColumn Header="Patient" Width="140"
+                                            Binding="{Binding Patient.Utilisateur.Prenom}"/>
+                                        <DataGridTextColumn Header="Statut" Width="100"
+                                            Binding="{Binding StatutRDV}"/>
+                                        <DataGridTextColumn Header="Notes" Width="*"
+                                            Binding="{Binding Notes}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- PAGE: MÉDECINS -->
+                <TabItem Header="Medecins">
+                    <Grid Margin="24,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                            <TextBlock Text="Gestion des médecins"
+                                       FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"
+                                       VerticalAlignment="Center"/>
+                            <Button Content="+ Ajouter un médecin" Style="{StaticResource PrimaryButton}"
+                                    Height="36" Padding="16,0" Margin="16,0,0,0"
+                                    Click="BtnAjouterMedecin_Click"/>
+                            <Button Content="✏️ Modifier" Style="{StaticResource SecondaryButton}"
+                                    Height="36" Padding="16,0" Margin="10,0,0,0"
+                                    Click="BtnModifierMedecin_Click"/>
+                            <Button Content="🚫 Désactiver" Style="{StaticResource SecondaryButton}"
+                                    Height="36" Padding="16,0" Margin="10,0,0,0"
+                                    Click="BtnDesactiverMedecin_Click"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="12">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <DataGrid x:Name="DgMedecins" Style="{StaticResource ModernDataGrid}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Nom" Width="150"
+                                        Binding="{Binding Utilisateur.Nom}"/>
+                                    <DataGridTextColumn Header="Prénom" Width="130"
+                                        Binding="{Binding Utilisateur.Prenom}"/>
+                                    <DataGridTextColumn Header="Email" Width="200"
+                                        Binding="{Binding Utilisateur.Email}"/>
+                                    <DataGridTextColumn Header="Spécialité" Width="150"
+                                        Binding="{Binding Specialite.Libelle}"/>
+                                    <DataGridTextColumn Header="Cabinet" Width="100"
+                                        Binding="{Binding Cabinet}"/>
+                                    <DataGridTextColumn Header="N° Ordre" Width="*"
+                                        Binding="{Binding NumeroOrdre}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

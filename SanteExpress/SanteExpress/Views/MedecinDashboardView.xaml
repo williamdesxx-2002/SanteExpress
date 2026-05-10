@@ -1,0 +1,207 @@
+<Window x:Class="SanteExpress.Views.MedecinDashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Santé Express — Espace Médecin"
+        Height="680" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1E3A5F">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="20,24,20,32">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#2563EB" Margin="0,0,12,0">
+                            <Viewbox Width="20" Height="20">
+                                <Canvas Width="24" Height="24">
+                                    <Rectangle Canvas.Left="9" Canvas.Top="3" Width="6" Height="18" Fill="White" RadiusX="2" RadiusY="2"/>
+                                    <Rectangle Canvas.Left="3" Canvas.Top="9" Width="18" Height="6" Fill="White" RadiusX="2" RadiusY="2"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Santé Express" FontSize="15" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Espace Médecin" FontSize="11" Foreground="#94A3B8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top">
+                    <Button x:Name="BtnNavPlanning" Content="📅  Mon planning"
+                            Style="{StaticResource SidebarMenuItemActive}"
+                            Click="NavPlanning_Click"/>
+                    <Button x:Name="BtnNavDispos" Content="🕐  Mes disponibilités"
+                            Style="{StaticResource SidebarMenuItem}"
+                            Click="NavDispos_Click"/>
+                    <Button x:Name="BtnNavProfil" Content="👤  Mon profil"
+                            Style="{StaticResource SidebarMenuItem}"
+                            Click="NavProfil_Click"/>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Margin="12,0,12,16">
+                    <Border Background="#2D5087" CornerRadius="10" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="TxtMedecinName" FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock x:Name="TxtMedecinSpec" FontSize="11" Foreground="#94A3B8"/>
+                            <Button Content="Se déconnecter" Foreground="#EF4444"
+                                    Background="Transparent" BorderThickness="0"
+                                    HorizontalAlignment="Left" Cursor="Hand"
+                                    FontSize="12" Margin="0,8,0,0"
+                                    Click="BtnLogout_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <Grid Margin="24,0">
+                    <TextBlock x:Name="TxtPageTitle" Text="Mon planning" FontSize="20" FontWeight="Bold"
+                               Foreground="#1E293B" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <TabControl Grid.Row="1" x:Name="MainTabs" Background="Transparent" BorderThickness="0">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem"><Setter Property="Visibility" Value="Collapsed"/></Style>
+                </TabControl.Resources>
+
+                <!-- Planning -->
+                <TabItem Header="Planning">
+                    <Grid Margin="24,20">
+                        <Border Background="White" CornerRadius="12" Padding="20">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="Mes rendez-vous à venir"
+                                           FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,16"/>
+                                <DataGrid x:Name="DgPlanning" Style="{StaticResource ModernDataGrid}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Date" Width="120"
+                                            Binding="{Binding DateHeure, StringFormat=dd/MM/yyyy}"/>
+                                        <DataGridTextColumn Header="Heure" Width="80"
+                                            Binding="{Binding DateHeure, StringFormat=HH:mm}"/>
+                                        <DataGridTextColumn Header="Patient" Width="160"
+                                            Binding="{Binding Patient.Utilisateur.Prenom}"/>
+                                        <DataGridTextColumn Header="Statut" Width="110"
+                                            Binding="{Binding StatutRDV}"/>
+                                        <DataGridTextColumn Header="Notes" Width="*"
+                                            Binding="{Binding Notes}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- Disponibilités -->
+                <TabItem Header="Disponibilites">
+                    <Grid Margin="24,20">
+                        <Border Background="White" CornerRadius="16" Padding="28">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                            </Border.Effect>
+                            <StackPanel>
+                                <TextBlock Text="Définir mes disponibilités"
+                                           FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,20"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="160"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Jour" Style="{StaticResource FormLabel}"/>
+                                        <ComboBox x:Name="CbJour" Style="{StaticResource ModernComboBox}">
+                                            <ComboBoxItem Content="Lundi" IsSelected="True"/>
+                                            <ComboBoxItem Content="Mardi"/>
+                                            <ComboBoxItem Content="Mercredi"/>
+                                            <ComboBoxItem Content="Jeudi"/>
+                                            <ComboBoxItem Content="Vendredi"/>
+                                            <ComboBoxItem Content="Samedi"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Heure début" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtDebut" Style="{StaticResource ModernTextBox}" Text="08:00"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Heure fin" Style="{StaticResource FormLabel}"/>
+                                        <TextBox x:Name="TxtFin" Style="{StaticResource ModernTextBox}" Text="12:00"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="6" Content="+ Ajouter"
+                                            Style="{StaticResource PrimaryButton}"
+                                            VerticalAlignment="Bottom"
+                                            Click="BtnAjouterDispo_Click"/>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                                    <Button Content="✏️ Modifier la sélection"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Width="190" Margin="0,0,10,0"
+                                            Click="BtnModifierDispo_Click"/>
+                                    <Button Content="🗑 Supprimer la sélection"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Width="200"
+                                            Click="BtnSupprimerDispo_Click"/>
+                                </StackPanel>
+
+                                <TextBlock Text="Mes créneaux enregistrés"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="#1E293B" Margin="0,24,0,12"/>
+                                <DataGrid x:Name="DgDispos" Style="{StaticResource ModernDataGrid}" MinHeight="100"
+                                          SelectionMode="Single">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Jour" Width="120" Binding="{Binding JourSemaine}"/>
+                                        <DataGridTextColumn Header="Début" Width="100" Binding="{Binding HeureDebut}"/>
+                                        <DataGridTextColumn Header="Fin" Width="100" Binding="{Binding HeureFin}"/>
+                                        <DataGridTextColumn Header="Durée consultation" Width="*"
+                                            Binding="{Binding DureeConsultationMinutes, StringFormat={}{0} min}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- Profil -->
+                <TabItem Header="Profil">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="500" Margin="24">
+                            <Border Background="White" CornerRadius="16" Padding="32,28">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="1" Opacity="0.07" Color="#94A3B8"/>
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="Mon profil" FontSize="20" FontWeight="Bold"
+                                               Foreground="#1E293B" Margin="0,0,0,20"/>
+                                    <TextBlock x:Name="TxtProfilNom" FontSize="14" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtProfilEmail" FontSize="13" Foreground="#64748B" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtProfilSpec" FontSize="13" Foreground="#64748B" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtProfilOrdre" FontSize="13" Foreground="#64748B" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtProfilCabinet" FontSize="13" Foreground="#64748B"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>
